@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/projeto.css">
+    <link rel="stylesheet" href="/css/labs.css">
+    <title>Carros disponíveis</title>
+</head>
+<body>
+    <nav>
+        <a href="/lab2.html" class="btn-back">Home</a>
+        <a href="/" class="btn-back">← Menu de Projetos</a>
+    </nav>
+
+    <h1>Carros disponíveis</h1>
+
+    <% if (carros.length === 0) { %>
+        <p>Nenhum carro cadastrado.</p>
+    <% } else { %>
+        <table>
+            <thead>
+                <tr><th>Marca</th><th>Modelo</th><th>Ano</th><th>Disponível</th><th>Ação</th></tr>
+            </thead>
+            <tbody>
+                <% carros.forEach(function (c) { %>
+                    <tr>
+                        <td><%= c.Marca %></td>
+                        <td><%= c.Modelo %></td>
+                        <td><%= c.Ano %></td>
+                        <td>
+                            <% if (c.Qtde_disponivel <= 0) { %>
+                                <span class="esgotado">Esgotado</span>
+                            <% } else { %>
+                                <%= c.Qtde_disponivel %>
+                            <% } %>
+                        </td>
+                        <td>
+                            <% if (c.Qtde_disponivel > 0) { %>
+                                <form class="inline" action="/carros/<%= c._id %>/vender" method="POST">
+                                    <button type="submit" class="verde">Vender</button>
+                                </form>
+                            <% } else { %>
+                                -
+                            <% } %>
+                        </td>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
+    <% } %>
+
+    <div class="acoes">
+        <a class="botao" href="/cadastra">Cadastrar usuário</a>
+        <a class="botao" href="/login">Login</a>
+        <a class="botao" href="/carros/gerencia">Gerenciar carros</a>
+    </div>
+</body>
+</html>

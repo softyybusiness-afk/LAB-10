@@ -1,0 +1,81 @@
+/* Estilo das páginas dos Labs 8, 9 e 10 (carregado depois de projeto.css) */
+body {
+  background-color: #eef2f7;          /* cor do fundo */
+  font-family: Arial, Helvetica, sans-serif;
+  color: #222;
+  margin: 0;
+  padding: 32px 16px;
+  display: flex;                       /* centralização dos elementos */
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+h1, h2 { margin-top: 0; }
+
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  padding: 24px 32px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+label { display: flex; flex-direction: column; align-items: center; gap: 4px; font-weight: bold; }
+input, textarea { padding: 8px; width: 280px; border: 1px solid #aaa; border-radius: 4px; font: inherit; }
+textarea { height: 120px; resize: vertical; }
+
+button, .botao {
+  background: #2f6fed;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 9px 18px;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+button:hover, .botao:hover { background: #1e55c4; }
+.perigo { background: #d9534f; }
+.perigo:hover { background: #b52b27; }
+.verde { background: #2e9e57; }
+.verde:hover { background: #217a42; }
+
+table {
+  border-collapse: collapse;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  margin: 16px 0;
+}
+th, td { border: 1px solid #ccc; padding: 10px 14px; }
+th { background: #dde6f5; }
+
+.post {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  padding: 16px 24px;
+  margin: 12px 0;
+  width: min(640px, 100%);
+  box-sizing: border-box;
+}
+.post .resumo { font-style: italic; color: #555; }
+.post .data { font-size: 0.8em; color: #888; }
+
+.cartao {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  padding: 24px 40px;
+}
+.sucesso { color: #217a42; }
+.erro { color: #b52b27; }
+.esgotado { color: #b52b27; font-weight: bold; }
+.acoes { margin-top: 16px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+td form { background: none; box-shadow: none; padding: 0; flex-direction: row; flex-wrap: wrap; justify-content: center; }
+td input { width: 90px; }
+form.inline { display: inline; }

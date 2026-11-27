@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/projeto.css">
+    <link rel="stylesheet" href="/css/labs.css">
+    <title>Blog</title>
+</head>
+<body>
+    <nav>
+        <a href="/lab2.html" class="btn-back">Home</a>
+        <a href="/" class="btn-back">← Menu de Projetos</a>
+    </nav>
+
+    <h1>Blog</h1>
+    <a class="botao verde" href="/cadastrar_post">Criar novo post</a>
+
+    <% if (posts.length === 0) { %>
+        <p>Nenhum post cadastrado ainda.</p>
+    <% } else { %>
+        <% posts.forEach(function (post) { %>
+            <article class="post">
+                <h2><%= post.titulo %></h2>
+                <p class="resumo"><%= post.resumo %></p>
+                <p><%= post.conteudo %></p>
+                <p class="data"><%= new Date(post.data).toLocaleString('pt-BR') %></p>
+            </article>
+        <% }); %>
+    <% } %>
+</body>
+</html>

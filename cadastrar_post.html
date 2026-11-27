@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/projeto.css">
+    <link rel="stylesheet" href="/css/labs.css">
+    <title>Novo post</title>
+</head>
+<body>
+    <nav>
+        <a href="/lab2.html" class="btn-back">Home</a>
+        <a href="/" class="btn-back">← Menu de Projetos</a>
+    </nav>
+
+    <h1>Novo post</h1>
+    <form action="/cadastrar_post" method="POST">
+        <label>Título
+            <input type="text" name="titulo" required>
+        </label>
+        <label>Resumo
+            <input type="text" name="resumo" required>
+        </label>
+        <label>Conteúdo
+            <textarea name="conteudo" required></textarea>
+        </label>
+        <button type="submit">Publicar</button>
+    </form>
+    <p><a href="/blog">Voltar ao blog</a></p>
+</body>
+</html>

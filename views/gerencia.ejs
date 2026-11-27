@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/projeto.css">
+    <link rel="stylesheet" href="/css/labs.css">
+    <title>Gerência de carros</title>
+</head>
+<body>
+    <nav>
+        <a href="/lab2.html" class="btn-back">Home</a>
+        <a href="/" class="btn-back">← Menu de Projetos</a>
+    </nav>
+
+    <h1>Gerência de carros</h1>
+
+    <h2>Cadastrar novo carro</h2>
+    <form action="/carros/novo" method="POST">
+        <label>Marca <input type="text" name="marca" required></label>
+        <label>Modelo <input type="text" name="modelo" required></label>
+        <label>Ano <input type="number" name="ano" min="1900" max="2100" required></label>
+        <label>Quantidade disponível <input type="number" name="qtde" min="0" value="1" required></label>
+        <button type="submit">Cadastrar</button>
+    </form>
+
+    <h2>Carros cadastrados</h2>
+    <% if (carros.length === 0) { %>
+        <p>Nenhum carro cadastrado.</p>
+    <% } else { %>
+        <table>
+            <thead>
+                <tr><th>Editar (Marca, Modelo, Ano, Qtde)</th><th>Vender</th><th>Remover</th></tr>
+            </thead>
+            <tbody>
+                <% carros.forEach(function (c) { %>
+                    <tr>
+                        <td>
+                            <form action="/carros/<%= c._id %>/atualizar" method="POST">
+                                <input type="text" name="marca" value="<%= c.Marca %>" required>
+                                <input type="text" name="modelo" value="<%= c.Modelo %>" required>
+                                <input type="number" name="ano" value="<%= c.Ano %>" required>
+                                <input type="number" name="qtde" min="0" value="<%= c.Qtde_disponivel %>" required>
+                                <% if (c.Qtde_disponivel <= 0) { %><span class="esgotado">Esgotado</span><% } %>
+                                <button type="submit">Atualizar</button>
+                            </form>
+                        </td>
+                        <td>
+                            <% if (c.Qtde_disponivel > 0) { %>
+                                <form action="/carros/<%= c._id %>/vender" method="POST">
+                                    <button type="submit" class="verde">Vender</button>
+                                </form>
+                            <% } else { %>
+                                <span class="esgotado">Esgotado</span>
+                            <% } %>
+                        </td>
+                        <td>
+                            <form action="/carros/<%= c._id %>/remover" method="POST" onsubmit="return confirm('Remover este carro?');">
+                                <button type="submit" class="perigo">Remover</button>
+                            </form>
+                        </td>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
+    <% } %>
+
+    <div class="acoes">
+        <a class="botao" href="/carros">Listagem</a>
+    </div>
+</body>
+</html>
