@@ -14,12 +14,6 @@ async function conectar() {
   return db;
 }
 
-function gerarHash(senha) {
-  const salt = crypto.randomBytes(16).toString('hex');
-  const hash = crypto.scryptSync(senha, salt, 64).toString('hex');
-  return `${salt}:${hash}`;
-}
-
 function conferirSenha(senha, armazenada) {
   const [salt, hash] = armazenada.split(':');
   const teste = crypto.scryptSync(senha, salt, 64);
