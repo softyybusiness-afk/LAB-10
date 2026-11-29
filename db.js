@@ -1,5 +1,4 @@
 const { MongoClient, ObjectId } = require('mongodb');
-const crypto = require('crypto');
 
 const uri = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017';
 const nomeBanco = process.env.DB_NAME || 'lab_web';
@@ -14,12 +13,6 @@ async function conectar() {
   return db;
 }
 
-function conferirSenha(senha, armazenada) {
-  const [salt, hash] = armazenada.split(':');
-  const teste = crypto.scryptSync(senha, salt, 64);
-  return crypto.timingSafeEqual(Buffer.from(hash, 'hex'), teste);
-}
-
 function idValido(id) {
   return ObjectId.isValid(id);
 }
@@ -31,7 +24,7 @@ async function cadastrarUsuario(nome, login, senha) {
   await d.collection('Usuarios').insertOne({
     Nome: nome,
     Login: login,
-    Senha: gerarHash(senha),
+    Senha: senha,
   });
   return { ok: true };
 }
@@ -39,8 +32,8 @@ async function cadastrarUsuario(nome, login, senha) {
 async function autenticarUsuario(login, senha) {
   const d = await conectar();
   const usuario = await d.collection('Usuarios').findOne({ Login: login });
-  if (!usuario) return null;
-  return conferirSenha(senha, usuario.Senha) ? usuario : null;
+  if (usuario && usuario.Senha === senha) return usuario;
+  return null;
 }
 
 async function cadastrarPost(titulo, resumo, conteudo) {
